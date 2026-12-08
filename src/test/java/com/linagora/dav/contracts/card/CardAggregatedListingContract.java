@@ -39,6 +39,7 @@ import org.assertj.core.api.SoftAssertions;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -518,6 +519,7 @@ public abstract class CardAggregatedListingContract {
     }
 
     @Test
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void shouldFindContactsByEmailAcrossOwnDelegatedAndSubscribedAddressBooks() {
         // GIVEN the email is the second email of Alice's contact, in Bob's book delegated to Alice,
         // and in Cedric's public book Alice subscribed to
@@ -540,6 +542,7 @@ public abstract class CardAggregatedListingContract {
     }
 
     @Test
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void shouldNotFindContactsByEmailInARevokedDelegation() {
         // GIVEN Bob delegates his book to Alice, then revokes it
         addContactWithEmails(alice, "contacts", "other", "EMAIL:anna@work.test");
@@ -554,6 +557,7 @@ public abstract class CardAggregatedListingContract {
     }
 
     @Test
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void shouldNotFindContactsByEmailInADisabledDelegatedDomainAddressBook() {
         // GIVEN a domain address book holding the email, delegated to Alice by a domain administrator
         TestDomain domain = newDomain();
@@ -576,6 +580,7 @@ public abstract class CardAggregatedListingContract {
     }
 
     @Test
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void shouldSkipDelegatedAddressBooksWhenDelegateIsFalse() {
         addContactWithEmails(alice, "contacts", "own", "EMAIL:paul@work.test");
         addContactWithEmails(alice, "contacts", "other", "EMAIL:anna@work.test");
@@ -586,6 +591,7 @@ public abstract class CardAggregatedListingContract {
     }
 
     @Test
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void shouldFindContactsByEmailInTheDomainAddressBookOnlyWhenDomainContactsIsTrue() {
         // GIVEN a domain address book holding a contact with the email
         TestDomain domain = newDomain();
@@ -604,6 +610,7 @@ public abstract class CardAggregatedListingContract {
 
     @ParameterizedTest
     @ValueSource(strings = {"paul@work", "aul@work.test", "work.test", "paul@work.test.uk", "p.ul@work.test"})
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void shouldNotFindContactsByPartOfAnEmailNorAsAPattern(String email) {
         addContactWithEmails(alice, "contacts", "paul", "EMAIL:paul@work.test");
         addContactWithEmails(alice, "contacts", "noted", "NOTE:paul@work.test");
@@ -612,6 +619,7 @@ public abstract class CardAggregatedListingContract {
     }
 
     @Test
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void shouldFindEveryContactSharingTheEmailAndNoneOtherwise() {
         addContactWithEmails(alice, "contacts", "first", "EMAIL:paul@work.test");
         addContactWithEmails(alice, "collected", "second", "EMAIL:PAUL@work.test");
@@ -622,6 +630,7 @@ public abstract class CardAggregatedListingContract {
     }
 
     @Test
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void shouldFindAContactByItsNewEmailOnlyAfterItChanges() {
         addContactWithEmails(alice, "contacts", "paul", "EMAIL:paul@old.test");
 
@@ -634,6 +643,7 @@ public abstract class CardAggregatedListingContract {
     @ParameterizedTest
     @ValueSource(strings = {"email=", "email=%20%20", "email=mailto%3A", "email%5B%5D=paul%40work.test",
         "email=paul%40work.test&limit=10", "email=paul%40work.test&sort=fn", "email=paul%40work.test&order=asc"})
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void invalidEmailLookupShouldBeRejected(String query) {
         given()
             .urlEncodingEnabled(false)
@@ -644,6 +654,7 @@ public abstract class CardAggregatedListingContract {
     }
 
     @Test
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void anotherUserShouldNotLookUpContactsByEmail() {
         addContactWithEmails(bob, "contacts", "secret", "EMAIL:paul@work.test");
 
@@ -656,6 +667,7 @@ public abstract class CardAggregatedListingContract {
     }
 
     @Test
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void technicalTokenOfTheDomainShouldLookUpContactsByEmail() {
         TestDomain domain = newDomain();
         OpenPaasUser domainAlice = newDomainUser(domain.name());

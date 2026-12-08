@@ -38,6 +38,7 @@ import org.assertj.core.api.SoftAssertions;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -869,6 +870,7 @@ public abstract class CardAddressBookListingContract {
     }
 
     @Test
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void shouldFindContactsByAnyOfTheirEmails() {
         // GIVEN the preferred email of a contact is not its first email
         String uid = "preferred";
@@ -887,6 +889,7 @@ public abstract class CardAddressBookListingContract {
     }
 
     @Test
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void shouldFindContactsWhoseEmailHasAMailtoPrefix() {
         // GIVEN a contact whose email is stored as a mailto: URI
         String uid = "mailto";
@@ -977,6 +980,7 @@ public abstract class CardAddressBookListingContract {
     }
 
     @Test
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void mailtoAloneShouldBeRejected() {
         given()
             .headers("Authorization", alice.impersonatedBasicAuth())
@@ -987,6 +991,7 @@ public abstract class CardAddressBookListingContract {
     }
 
     @Test
+    @Disabled("Requires an esn-sabre release including linagora/esn-sabre#959 (PR #458)")
     void shouldFindContactsByTheirNewEmailOnlyAfterItChanges() {
         // GIVEN a contact whose email changes
         addContact(alice, "contacts", "paul", "Paul", "Moved", "paul@old.test");
